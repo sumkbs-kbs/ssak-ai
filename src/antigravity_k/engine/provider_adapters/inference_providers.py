@@ -259,8 +259,11 @@ class AnthropicProvider(BaseInferenceProvider):
 
         api_key = get_api_key("anthropic")
         if not api_key:
-            yield "[Error] Anthropic API Key not found. Run: export AGK_ANTHROPIC_KEY=sk-ant-... (or: agk key set anthropic <key>)"  # noqa: E501
-            return
+            # 키가 없으면 호출할 수 없다 — 본문 조각이 아니라 실패로 알린다(본문으로 내보내면 답변으로 저장된다).
+            logger.error(
+                "Anthropic API key not found. Run: export AGK_ANTHROPIC_KEY=sk-ant-... (or: agk key set anthropic <key>)"
+            )
+            raise NativeTransportError(TransportFailure.UNAVAILABLE)
 
         client = anthropic.Anthropic(api_key=api_key)
         system_prompt = cast(str, kwargs.get("system_prompt", ""))
@@ -498,11 +501,11 @@ class OpenRouterProvider(BaseInferenceProvider):
         api_key = None
         base_url, api_key = self._resolve_endpoint(loaded)
         if self.requires_api_key and not api_key:
-            yield (
-                "[Error] OpenRouter API Key not found. Run: export AGK_OPENROUTER_KEY=..."
-                "(or: agk key set openrouter <key>)"
+            # 키가 없으면 호출할 수 없다 — 본문 조각이 아니라 실패로 알린다(본문으로 내보내면 답변으로 저장된다).
+            logger.error(
+                "OpenRouter API key not found. Run: export AGK_OPENROUTER_KEY=... (or: agk key set openrouter <key>)"
             )
-            return
+            raise NativeTransportError(TransportFailure.UNAVAILABLE)
 
         url = f"{base_url}/chat/completions"
         # NX-09-F03: 첨부까지 포함해 표면별로 변환한다(여기서 각자 풀어 쓰면 이미지가 샌다).
@@ -1120,11 +1123,12 @@ class NimProvider(BaseInferenceProvider):
         """
         base_url, api_key = self._resolve_endpoint(loaded)
         if not api_key:
-            yield (
-                "[Error] NVIDIA NIM API Key not found. "
+            # 키가 없으면 호출할 수 없다 — 본문 조각이 아니라 실패로 알린다(본문으로 내보내면 답변으로 저장된다).
+            logger.error(
+                "NVIDIA NIM API key not found. "
                 "build.nvidia.com에서 무료 키를 발급받아 NVIDIA_API_KEY 환경변수로 설정하세요."
             )
-            return
+            raise NativeTransportError(TransportFailure.UNAVAILABLE)
 
         if not self._check_rate_limit():
             yield "[API Error for NIM] rate limit(40rpm) 초과 — 다른 폴백 모델로 전환 권장."
@@ -1277,8 +1281,9 @@ class OpenAIDirectProvider(OpenRouterProvider):
                 "zai": "ZAI_API_KEY",
             }
             key_hint = key_hints.get(provider_name, "OPENAI_API_KEY")
-            yield f"[Error] {provider_name.upper()} API Key not found. {key_hint} 환경변수를 설정하세요."
-            return
+            # 키가 없으면 호출할 수 없다 — 본문 조각이 아니라 실패로 알린다(본문으로 내보내면 답변으로 저장된다).
+            logger.error("%s API key not found. %s 환경변수를 설정하세요.", provider_name.upper(), key_hint)
+            raise NativeTransportError(TransportFailure.UNAVAILABLE)
 
         # 부모의 stream_generate를 사용하되 endpoint만 오버라이드
         # OpenRouterProvider는 _resolve_endpoint를 호출하므로 상속으로 충분
