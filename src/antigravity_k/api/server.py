@@ -307,10 +307,6 @@ app = FastAPI(
         {"url": "http://localhost:8000", "description": "로컬 개발 서버"},
         {"url": "https://api.ssak-ai.dev", "description": "프로덕션 서버"},
     ],
-    externalDocs={
-        "description": "온보딩 가이드",
-        "url": "https://github.com/ssak-comp/Ssak-Ai/blob/main/ONBOARDING.md",
-    },
     # 태그 메타데이터 — Swagger UI에서 그룹 설명 표시
     openapi_tags=[
         {"name": "chat", "description": "채팅 및 LLM 추론 엔드포인트 (OpenAI 호환)"},
@@ -565,6 +561,10 @@ def _custom_openapi():
         tags=app.openapi_tags,
         servers=app.servers,
     )
+    openapi_schema["externalDocs"] = {
+        "description": "온보딩 가이드",
+        "url": "https://github.com/ssak-comp/Ssak-Ai/blob/main/ONBOARDING.md",
+    }
 
     # OAuth2 Password Flow 등록 — Swagger Authorize 버튼용
     openapi_schema.setdefault("components", {})
