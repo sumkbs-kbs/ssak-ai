@@ -69,18 +69,18 @@ source_audit: docs/qa/2026-10-04-sequential-audit/RESULTS.md
 
 | ID | 근거 | 사용처 |
 | --- | --- | --- |
-| E01 | [RESULTS.md](../qa/2026-10-04-sequential-audit/RESULTS.md), [QUESTIONS.md](../qa/2026-10-04-sequential-audit/QUESTIONS.md) | 전체 27개 기능군의 최종 범위와 실제 질문 |
-| E02 | [최종 소스 manifest](../qa/2026-10-04-sequential-audit/source-final-marker-after.json) | HEAD와 30개 소스, 실행 전후 일치 |
-| E03 | [backend 재확인](../qa/2026-10-04-sequential-audit/backend-recheck-report.md) | browser 및 legacy 실패의 후속 판정 |
-| E04 | [backend 후속 보고](../qa/2026-10-04-sequential-audit/backend-recheck-followup-report.md), [원시 결과](../qa/2026-10-04-sequential-audit/backend-recheck-followup-results.json) | 미해결 문서·release 계약, profiler 재확인 |
-| E05 | [artifact 계약 수정](../qa/2026-10-04-sequential-audit/artifact-contract-fix.md) | 이미 수정된 5개 계약 및 67개 후속 검사 |
-| E06 | [Ollama required-tool 진단](../qa/2026-10-04-sequential-audit/required-tool-ollama-diagnosis.md) | 실제 500, 알려진 사실과 미확인 원인 |
-| E07 | [검색 소유자 보고](../../.omo/evidence/web-search-answer/web-search-answer-fix.md), [최종 2회 manifest](../../.omo/evidence/web-search-answer/final-two-run-manifest.json), [최종 검증](../../.omo/evidence/web-search-answer/final-two-run-verification.txt) | 검색 수정·최종 실제 실행 |
-| E08 | [Root 검색 검증](../qa/2026-10-04-sequential-audit/search-final-live-verified.json), [benchmark 판정](../qa/2026-10-04-sequential-audit/search-benchmark-verification.json) | task DB/sequence/DOM/raw output와 benchmark |
-| E09 | [취소 수정](../qa/2026-10-04-sequential-audit/streaming-cancel-fix.md), [최종 durable 상태](../qa/2026-10-04-sequential-audit/cancel-final-durable.json) | ASGI·ContextVar·terminal·후속 실행 |
-| E10 | [vector lifecycle 수정](../qa/2026-10-04-sequential-audit/vector-lifecycle-fix.md), [동시 client](../qa/2026-10-04-sequential-audit/vector-lifecycle-root-final-green.txt), [purge](../qa/2026-10-04-sequential-audit/memory-purge-root.txt) | namespace·동시성·peer 보존 |
-| E11 | [시각 검증](../qa/2026-10-04-sequential-audit/VISUAL.md), [UI 테스트](../qa/2026-10-04-sequential-audit/dashboard-responsive-tests.log), [lint](../qa/2026-10-04-sequential-audit/dashboard-responsive-lint.log), [build](../qa/2026-10-04-sequential-audit/dashboard-responsive-build.log) | 잔여 경고와 UI 회귀 |
-| E12 | [학습 취소 판정](../qa/2026-10-04-sequential-audit/training-cancel-fix.md) | 동시 GET 4.07ms·signal-gated child, 실제 weight 미검증 |
+| E01 | RESULTS.md (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/RESULTS.md`), QUESTIONS.md (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/QUESTIONS.md`) | 전체 27개 기능군의 최종 범위와 실제 질문 |
+| E02 | 최종 소스 manifest (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/source-final-marker-after.json`) | HEAD와 30개 소스, 실행 전후 일치 |
+| E03 | backend 재확인 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/backend-recheck-report.md`) | browser 및 legacy 실패의 후속 판정 |
+| E04 | backend 후속 보고 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/backend-recheck-followup-report.md`), 원시 결과 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/backend-recheck-followup-results.json`) | 미해결 문서·release 계약, profiler 재확인 |
+| E05 | artifact 계약 수정 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/artifact-contract-fix.md`) | 이미 수정된 5개 계약 및 67개 후속 검사 |
+| E06 | Ollama required-tool 진단 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/required-tool-ollama-diagnosis.md`) | 실제 500, 알려진 사실과 미확인 원인 |
+| E07 | 검색 소유자 보고 (당시 기록 경로, 공개 사본 미포함: `../../.omo/evidence/web-search-answer/web-search-answer-fix.md`), 최종 2회 manifest (당시 기록 경로, 공개 사본 미포함: `../../.omo/evidence/web-search-answer/final-two-run-manifest.json`), 최종 검증 (당시 기록 경로, 공개 사본 미포함: `../../.omo/evidence/web-search-answer/final-two-run-verification.txt`) | 검색 수정·최종 실제 실행 |
+| E08 | Root 검색 검증 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/search-final-live-verified.json`), benchmark 판정 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/search-benchmark-verification.json`) | task DB/sequence/DOM/raw output와 benchmark |
+| E09 | 취소 수정 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/streaming-cancel-fix.md`), 최종 durable 상태 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/cancel-final-durable.json`) | ASGI·ContextVar·terminal·후속 실행 |
+| E10 | vector lifecycle 수정 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/vector-lifecycle-fix.md`), 동시 client (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/vector-lifecycle-root-final-green.txt`), purge (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/memory-purge-root.txt`) | namespace·동시성·peer 보존 |
+| E11 | 시각 검증 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/VISUAL.md`), UI 테스트 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/dashboard-responsive-tests.log`), lint (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/dashboard-responsive-lint.log`), build (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/dashboard-responsive-build.log`) | 잔여 경고와 UI 회귀 |
+| E12 | 학습 취소 판정 (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/training-cancel-fix.md`) | 동시 GET 4.07ms·signal-gated child, 실제 weight 미검증 |
 | E13 | [금융 숫자 검증](../qa/2026-10-03-external-feature-upgrade/financial-validation.md) | Decimal·단위·currency·출처 보존의 기존 구현 |
 | E14 | [현재 상태](../20_CURRENT_STATUS.md), [release 값 소유 문서](../ga/CR14_FINAL_CANDIDATE_VERDICT.md), [EX05 판정 충돌](../qa/2026-09-16-followup/nx10/EX05_PROMOTION_CONFLICT.md) | single owner, historical soak와 release 의미 |
 
@@ -170,7 +170,7 @@ git diff --cached --name-only -- src/antigravity_k dashboard/src tests scripts
 
 현재 manifest 요구사항은 Python >=3.12, dashboard Node >=22.13, packageManager pnpm 11.3.0이다. 이전 감사의 실제 .venv는 Python 3.13.12였다. 실행 시 현재 pyproject.toml·uv.lock·dashboard/package.json·lock을 다시 읽는다. 설치가 필요하면 해당 lock을 사용하고, 기술 스택이나 package manager를 이 계획 때문에 바꾸지 않는다.
 
-기존 [isolated_entry.py](../qa/2026-10-03-oh-my-jev-upgrade/isolated_entry.py)는 home patch·auth·스토리지 분리에 유용하다. pytest 모드의 config/env 격리 범위는 IMP-00에서 확인해야 한다. 기존 [live_driver.py](../qa/2026-10-04-sequential-audit/live_driver.py)는 실제 모델 재현 참고용이며 고정 8000/lifespan off 조건이 있으므로 전체 테스트/활성 scheduler harness로 그대로 쓰지 않는다.
+기존 [isolated_entry.py](../qa/2026-10-03-oh-my-jev-upgrade/isolated_entry.py)는 home patch·auth·스토리지 분리에 유용하다. pytest 모드의 config/env 격리 범위는 IMP-00에서 확인해야 한다. 기존 live_driver.py (당시 기록 경로, 공개 사본 미포함: `../qa/2026-10-04-sequential-audit/live_driver.py`)는 실제 모델 재현 참고용이며 고정 8000/lifespan off 조건이 있으므로 전체 테스트/활성 scheduler harness로 그대로 쓰지 않는다.
 
 ### 5.2 후속 산출물 위치
 
@@ -286,7 +286,7 @@ tests/test_nx07_doc_consistency.py::test_teeth_soak_done_promotion_is_detected
 
 **근거/목표:** E06/E09. QA06에서 native parser EOF/500이 실제로 있었으나 후속 실제 UI와 runtime은 통과했다. 요청 body가 확보되지 않아 정확한 parser 원인은 확정되지 않았다. 선행 IMP-01.
 
-**시작 코드/소유:** [model_manager.py](../../src/antigravity_k/engine/model_manager.py)의 _do_ollama_generate/_build_stream_request/_do_ollama_stream, [inference_providers.py](../../src/antigravity_k/engine/provider_adapters/inference_providers.py)의 OllamaProvider._generate_native, [chat_agent_stream_generator.py](../../src/antigravity_k/api/chat_agent_stream_generator.py), [direct_task_execution.py](../../src/antigravity_k/engine/direct_task_execution.py).
+**시작 코드/소유:** [model_manager.py](../../src/antigravity_k/engine/model_manager.py)의 _do_ollama_generate/_build_stream_request/_do_ollama_stream, [inference_providers.py](../../src/antigravity_k/engine/provider_adapters/inference_providers.py)의 OllamaProvider._generate_native, chat_agent_stream_generator.py (당시 경로, 현행 대응 미확인: `../../src/antigravity_k/api/chat_agent_stream_generator.py`), [direct_task_execution.py](../../src/antigravity_k/engine/direct_task_execution.py).
 
 **구현 순서:**
 
@@ -304,7 +304,7 @@ tests/test_nx07_doc_consistency.py::test_teeth_soak_done_promotion_is_detected
 
 **근거/목표:** E07/E08. 최종 두 번은 성공했지만 질문·모델 범위가 좁다. 선행 IMP-01/03.
 
-**시작 코드/소유:** [tool_loop.py](../../src/antigravity_k/engine/tool_loop.py)의 ToolLoopEngine._citation_revision, [citation_table_contract.py](../../src/antigravity_k/engine/citation_table_contract.py)의 render_verified_exception_output, [search_quality_evaluator.py](../../src/antigravity_k/tools/search_quality_evaluator.py)의 evaluate_citations. web search 구현은 graph로 현 경로를 확인한다.
+**시작 코드/소유:** [tool_loop.py](../../src/antigravity_k/engine/tool_loop.py)의 ToolLoopEngine._citation_revision, citation_table_contract.py (당시 경로, 현행 대응 미확인: `../../src/antigravity_k/engine/citation_table_contract.py`)의 render_verified_exception_output, [search_quality_evaluator.py](../../src/antigravity_k/tools/search_quality_evaluator.py)의 evaluate_citations. web search 구현은 graph로 현 경로를 확인한다.
 
 **구현 순서:**
 
@@ -357,7 +357,7 @@ tests/test_nx07_doc_consistency.py::test_teeth_soak_done_promotion_is_detected
 
 **근거/목표:** E10의 실제 Chroma 8/8 및 purge는 통과했지만 embedding 일부가 대체 포트다. 선행 IMP-01.
 
-**시작 코드/소유:** [chroma_lifecycle.py](../../src/antigravity_k/engine/chroma_lifecycle.py), [vector_store.py](../../src/antigravity_k/engine/vector_store.py), [gbrain.py](../../src/antigravity_k/engine/gbrain.py). workspace startup/index 경로는 graph에서 trace한다.
+**시작 코드/소유:** chroma_lifecycle.py (당시 경로, 현행 대응 미확인: `../../src/antigravity_k/engine/chroma_lifecycle.py`), [vector_store.py](../../src/antigravity_k/engine/vector_store.py), [gbrain.py](../../src/antigravity_k/engine/gbrain.py). workspace startup/index 경로는 graph에서 trace한다.
 
 **구현 순서:**
 
@@ -626,9 +626,9 @@ pnpm --dir dashboard build
 
 | 작업 | 기존 테스트 |
 | --- | --- |
-| IMP-03 | [cancel cleanup](../../tests/test_chat_stream_cancel_cleanup.py), [disconnect cleanup](../../tests/test_chat_stream_disconnect_cleanup.py) |
-| IMP-04 | [citation table](../../tests/test_citation_table_contract.py), [web search](../../tests/test_web_search.py), E08 benchmark receipts |
-| IMP-05 | [turn constraints](../../tests/test_turn_tool_constraints.py), [tool loop](../../tests/test_tool_loop.py), [approval review](../../tests/test_approval_review.py), [shell API boundary](../../tests/test_cr04_shell_api_boundary.py) |
+| IMP-03 | cancel cleanup (당시 경로, 현행 대응 미확인: `../../tests/test_chat_stream_cancel_cleanup.py`), disconnect cleanup (당시 경로, 현행 대응 미확인: `../../tests/test_chat_stream_disconnect_cleanup.py`) |
+| IMP-04 | citation table (당시 경로, 현행 대응 미확인: `../../tests/test_citation_table_contract.py`), [web search](../../tests/test_web_search.py), E08 benchmark receipts |
+| IMP-05 | turn constraints (당시 경로, 현행 대응 미확인: `../../tests/test_turn_tool_constraints.py`), [tool loop](../../tests/test_tool_loop.py), [approval review](../../tests/test_approval_review.py), [shell API boundary](../../tests/test_cr04_shell_api_boundary.py) |
 | IMP-06 | [compact validation](../../tests/test_conversation_compact_validation.py), [conversation API](../../tests/test_conversation_api_ctx01.py), [conversation store](../../tests/test_conversation_store_ctx01.py), [context end-to-end](../../tests/test_fr_context_end_to_end.py) |
 | IMP-07 | [durable memory purge](../../tests/test_durable_memory_purge.py), [memory scope](../../tests/test_memory_scope.py), [RAG](../../tests/test_rag.py), E10 actual lifecycle receipts |
 | IMP-10 | [persistent agency](../../tests/test_persistent_agency.py), E01 scheduler·legacy Kanban receipts |
