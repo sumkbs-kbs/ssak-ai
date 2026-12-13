@@ -560,8 +560,25 @@ jobs:
         env:
           AGK_AUDIT_RECORD: .artifacts/python-audit-inputs.json
         run: |
-          mkdir -p .artifacts
-          bash scripts/audit_python_dependencies.sh
+          audit_rc=0
+          if mkdir -p .artifacts; then
+            bash scripts/audit_python_dependencies.sh || audit_rc=$?
+          else
+            audit_rc=2
+          fi
+
+          case "$audit_rc" in
+            0) audit_outcome='PASS' ;;
+            1) audit_outcome='FAIL: Audit returned status 1 (normally unresolved findings or expired exceptions)' ;;
+            2) audit_outcome='FAIL: Audit could not run reliably' ;;
+            *) audit_outcome='FAIL: Unexpected audit status' ;;
+          esac
+          if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+            if ! printf '### Python dependency audit\n\n%s\n' "$audit_outcome" >> "$GITHUB_STEP_SUMMARY"; then
+              printf '%s\n' 'Could not write the dependency audit summary.' >&2
+            fi
+          fi
+          exit "$audit_rc"
 
       - name: Upload audit inputs
         if: always()
