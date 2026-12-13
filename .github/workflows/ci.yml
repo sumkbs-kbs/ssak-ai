@@ -848,6 +848,14 @@ jobs:
         with:
           fetch-depth: 0  # git archive HEAD용 히스토리 보장
 
+      - name: Set up Python for Mac clean-machine reproduction
+        if: runner.os == 'macOS'
+        id: mac-clean-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          update-environment: false
+
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
@@ -855,7 +863,19 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Verify clean-machine reproduction (uv sync → smoke → wheel → pip install)
-        run: bash scripts/verify_clean_machine.sh
+        env:
+          MAC_CLEAN_PYTHON: ${{ steps.mac-clean-python.outputs.python-path }}
+        run: |
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            if [[ -z "$MAC_CLEAN_PYTHON" || ! -x "$MAC_CLEAN_PYTHON" ]]; then
+              echo "::error::Mac clean-machine Python setup did not provide an executable"
+              exit 1
+            fi
+            export UV_PYTHON="$MAC_CLEAN_PYTHON"
+            selected_python="$(uv python find "$UV_PYTHON")"
+            "$selected_python" -I -c 'import os, platform, sys; expected = tuple(map(int, sys.argv[1].split("."))); print("clean-machine Python:", sys.executable, platform.python_version(), platform.machine()); sys.exit(0 if sys.version_info[:2] == expected and os.path.samefile(sys.executable, sys.argv[2]) else "Mac clean-machine Python mismatch")' "$PYTHON_VERSION" "$UV_PYTHON"
+          fi
+          bash scripts/verify_clean_machine.sh
 
   coverage-report:
     name: "Coverage Report"
